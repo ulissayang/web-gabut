@@ -271,6 +271,14 @@ function displayMessages() {
     listPesan.appendChild(card);
   }
   renderPagination(totalPages);
+  // Animasi kartu masuk (GSAP). Hanya peningkatan: bila CDN GSAP mati
+  // atau pengguna mematikan animasi, kartu tampil penuh tanpa animasi.
+  if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    gsap.fromTo(listPesan.querySelectorAll(".msg"),
+      { y: 48, opacity: 0, scale: 0.96 },
+      { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)",
+        stagger: 0.09, clearProps: "transform,opacity" });
+  }
 }
 
 function pageButton(label, page, opts) {
