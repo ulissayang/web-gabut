@@ -6,6 +6,7 @@
 <meta name="description" content="Web Gabut — tulis sesuatu secara anonim, tampil untuk semua.">
 <meta name="theme-color" content="#6d28d9">
 <title>Web Gabut — Pesan Anonim</title>
+<link rel="stylesheet" href="fontawesome/css/all.min.css">
 <style>
 :root{
   --bg:#f4f4f8; --surface:#ffffff; --surface-2:#eceaf4; --text:#17141f; --muted:#5c566e;
@@ -24,7 +25,10 @@ body{margin:0;background:var(--bg);color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   line-height:1.55;-webkit-text-size-adjust:100%}
 .hero{position:relative;overflow:hidden;color:#fff;
-  background:linear-gradient(135deg,#4c1d95 0%,#6d28d9 45%,#db2777 110%);
+  background:linear-gradient(rgba(20,10,40,.55),rgba(20,10,40,.55)),
+    url(https://media.istockphoto.com/id/1283506462/photo/white-desk-office-with-laptop-smartphone-and-other-work-supplies-with-cup-of-coffee-top-view.jpg?b=1&s=170667a&w=0&k=20&c=Urxk_SoXDdV7ietMtbeOGRtZO54p7ZlbMDLFuJuYtr8=)
+    no-repeat center;
+  background-size:cover;
   padding:calc(20px + env(safe-area-inset-top)) 20px 84px}
 .hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
   background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);pointer-events:none}
@@ -91,6 +95,10 @@ nav.pagination{display:flex;justify-content:center;align-items:center;gap:8px;fl
   background:var(--surface);color:var(--text);font-weight:700}
 .page-btn[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .page-btn[disabled]{opacity:.45;cursor:not-allowed}
+.contact-wrap{text-align:center;padding:26px 16px 4px}
+.contact-wrap h4{margin:0 0 10px;font-size:1.25rem}
+.contact-wrap a{color:var(--text);display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%}
+.contact-wrap a:hover{color:var(--accent)}
 footer{text-align:center;color:var(--muted);padding:8px 16px calc(34px + env(safe-area-inset-bottom));font-size:.9rem}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
@@ -102,9 +110,9 @@ footer{text-align:center;color:var(--muted);padding:8px 16px calc(34px + env(saf
 <body>
 <header class="hero">
   <div class="hero-inner">
-    <div class="brand"><span class="dot" aria-hidden="true">💬</span> Web Gabut</div>
-    <h1>Tulis sesuatu,<br>tanpa nama.</h1>
-    <p>Curhat, salam, atau sekadar gabut — pesanmu tampil di bawah secara anonim untuk semua pengunjung.</p>
+    <div class="brand navbar"><span class="dot" aria-hidden="true">💬</span> Web Gabut</div>
+    <h1 class="text-success">Yuk Tulis Sesuatu, Terserah apapun itu. Akan di tampilkan di bawah secara Anonim</h1>
+    
   </div>
 </header>
 
@@ -114,13 +122,13 @@ footer{text-align:center;color:var(--muted);padding:8px 16px calc(34px + env(saf
     <p class="hint">Tidak perlu daftar, tidak perlu nama. Sopan ya, pesannya dibaca orang lain.</p>
     <div id="notice" class="notice" role="status" aria-live="polite"></div>
     <form name="form-gabut" novalidate>
-      <label for="pesan">Pesanmu</label>
+      <div class="form-floating"><label for="pesan">Sampaikan Sesuatu Di Sini</label>
       <textarea id="pesan" name="pesan" maxlength="1000" required
-        placeholder="Sampaikan sesuatu di sini…" autocomplete="off"></textarea>
+        placeholder="Sampaikan sesuatu di sini…" autocomplete="off"></textarea></div>
       <div class="form-row">
         <span class="count"><span id="char-count">0</span>/1000 karakter</span>
-        <button type="submit" class="btn" id="btn-kirim">
-          <span class="spinner" aria-hidden="true"></span><span id="btn-label">Kirim pesan</span>
+        <button type="submit" class="btn btn-kirim" id="btn-kirim">
+          <span class="spinner" aria-hidden="true"></span><span id="btn-label">Kirim</span>
         </button>
       </div>
     </form>
@@ -148,7 +156,13 @@ footer{text-align:center;color:var(--muted);padding:8px 16px calc(34px + env(saf
   </section>
 </main>
 
-<footer>Web Gabut · pesan anonim sejak 2022</footer>
+<div class="contact-wrap">
+  <h4 class="contact">Contact Me</h4>
+  <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp fa-2x m-2"></i></a>
+  <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook fa-2x m-2"></i></a>
+  <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram fa-2x m-2"></i></a>
+</div>
+<footer>All Rights Reserved Ulis Sayang &copy; 2022</footer>
 
 <script>
 "use strict";
@@ -206,7 +220,7 @@ form.addEventListener("submit", async (e) => {
   } finally {
     btnKirim.disabled = false;
     btnKirim.classList.remove("loading");
-    btnLabel.textContent = "Kirim pesan";
+    btnLabel.textContent = "Kirim";
   }
 });
 
@@ -330,6 +344,67 @@ pageSizeSelect.addEventListener("change", () => {
 });
 
 loadPesan();
+</script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+<script>
+if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  gsap.from(".text-success", {
+    duration: 1.5,
+    y: "100%",
+    opacity: 0,
+    ease: "bounce.out",
+  });
+  gsap.from(".form-floating", {
+    duration: 2.5,
+    delay: 1,
+    ease: "back.out(1.7)",
+    y: 100,
+    opacity: 0,
+  });
+  gsap.from(".btn-kirim", {
+    duration: 2.5,
+    delay: 1,
+    ease: "back.out(1.7)",
+    x: -50,
+    opacity: 0,
+  });
+  gsap.from(".navbar", {
+    duration: 1.5,
+    y: "-100%",
+    opacity: 0,
+    ease: "bounce.out",
+  });
+  gsap.from(".contact", {
+    duration: 4,
+    delay: 2,
+    x: -50,
+    opacity: 0,
+    ease: "elastic.out(1, 0.3)",
+  });
+  gsap.from(".fa-whatsapp", {
+    duration: 4,
+    delay: 2.5,
+    y: 30,
+    opacity: 0,
+    ease: "elastic.out(1, 0.3)",
+  });
+  gsap.from(".fa-facebook", {
+    duration: 4,
+    delay: 2.7,
+    y: 30,
+    opacity: 0,
+    ease: "elastic.out(1, 0.3)",
+  });
+  gsap.from(".fa-instagram", {
+    duration: 4,
+    delay: 3,
+    y: 30,
+    opacity: 0,
+    ease: "elastic.out(1, 0.3)",
+  });
+}
 </script>
 </body>
 </html>
