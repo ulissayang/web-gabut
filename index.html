@@ -20,8 +20,8 @@
     --shadow:0 10px 30px rgba(0,0,0,.45); }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   line-height:1.55;-webkit-text-size-adjust:100%}
 .hero{position:relative;overflow:hidden;color:#fff;
@@ -279,16 +279,19 @@ function displayMessages() {
     listPesan.appendChild(card);
   }
   renderPagination(totalPages);
-  // Animasi kartu masuk saat ter-scroll masuk layar (GSAP ScrollTrigger).
-  // Hanya peningkatan: bila CDN GSAP/ScrollTrigger mati atau pengguna
-  // mematikan animasi, kartu tampil penuh tanpa animasi.
+  // Animasi kartu masuk selang-seling kiri-kanan saat ter-scroll masuk
+  // layar (GSAP ScrollTrigger), smooth tanpa pantulan: kartu urutan ganjil
+  // dari kiri, genap dari kanan. Hanya peningkatan: bila CDN
+  // GSAP/ScrollTrigger mati atau pengguna mematikan animasi, kartu tampil
+  // penuh tanpa animasi.
   if (window.gsap && window.ScrollTrigger &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     gsap.registerPlugin(ScrollTrigger);
-    listPesan.querySelectorAll(".msg").forEach((card) => {
+    listPesan.querySelectorAll(".msg").forEach((card, i) => {
+      const dariKiri = i % 2 === 0;
       const tween = gsap.fromTo(card,
-        { y: 48, opacity: 0, scale: 0.96 },
-        { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)",
+        { x: dariKiri ? -72 : 72, y: 14, opacity: 0 },
+        { x: 0, y: 0, opacity: 1, duration: 1.05, ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: { trigger: card, start: "top 92%", once: true } });
       if (tween.scrollTrigger) cardTriggers.push(tween.scrollTrigger);
