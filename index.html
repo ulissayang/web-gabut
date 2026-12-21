@@ -279,9 +279,11 @@ function displayMessages() {
     listPesan.appendChild(card);
   }
   renderPagination(totalPages);
-  // Animasi kartu masuk selang-seling kiri-kanan saat ter-scroll masuk
-  // layar (GSAP ScrollTrigger), smooth tanpa pantulan: kartu urutan ganjil
-  // dari kiri, genap dari kanan. Hanya peningkatan: bila CDN
+  // Animasi kartu masuk selang-seling dari samping saat ter-scroll masuk
+  // layar (GSAP ScrollTrigger), smooth tanpa pantulan dan tanpa gerakan
+  // vertikal sama sekali: kartu urutan ganjil meluncur dari jauh kiri
+  // (-110% lebar kartu, di luar posisi akhirnya) ke tengah, kartu genap
+  // dari jauh kanan (+110%) ke tengah. Hanya peningkatan: bila CDN
   // GSAP/ScrollTrigger mati atau pengguna mematikan animasi, kartu tampil
   // penuh tanpa animasi.
   if (window.gsap && window.ScrollTrigger &&
@@ -290,8 +292,8 @@ function displayMessages() {
     listPesan.querySelectorAll(".msg").forEach((card, i) => {
       const dariKiri = i % 2 === 0;
       const tween = gsap.fromTo(card,
-        { x: dariKiri ? -72 : 72, y: 14, opacity: 0 },
-        { x: 0, y: 0, opacity: 1, duration: 1.05, ease: "power3.out",
+        { xPercent: dariKiri ? -110 : 110, x: 0, y: 0, opacity: 0 },
+        { xPercent: 0, x: 0, y: 0, opacity: 1, duration: 1.1, ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: { trigger: card, start: "top 92%", once: true } });
       if (tween.scrollTrigger) cardTriggers.push(tween.scrollTrigger);
