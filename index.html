@@ -95,11 +95,7 @@ nav.pagination{display:flex;justify-content:center;align-items:center;gap:8px;fl
   background:var(--surface);color:var(--text);font-weight:700}
 .page-btn[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .page-btn[disabled]{opacity:.45;cursor:not-allowed}
-.contact-wrap{text-align:center;padding:26px 16px 4px}
-.contact-wrap h4{margin:0 0 10px;font-size:1.25rem}
-.contact-wrap a{color:var(--text);display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%}
-.contact-wrap a:hover{color:var(--accent)}
-footer{text-align:center;color:var(--muted);padding:8px 16px calc(34px + env(safe-area-inset-bottom));font-size:.9rem}
+footer{text-align:center;color:var(--muted);padding:26px 16px calc(34px + env(safe-area-inset-bottom));font-size:.9rem}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -156,12 +152,6 @@ footer{text-align:center;color:var(--muted);padding:8px 16px calc(34px + env(saf
   </section>
 </main>
 
-<div class="contact-wrap">
-  <h4 class="contact">Contact Me</h4>
-  <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp fa-2x m-2"></i></a>
-  <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook fa-2x m-2"></i></a>
-  <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram fa-2x m-2"></i></a>
-</div>
 <footer>All Rights Reserved Ulis Sayang &copy; 2022</footer>
 
 <script>
@@ -375,34 +365,6 @@ if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matche
     y: "-100%",
     opacity: 0,
     ease: "bounce.out",
-  });
-  gsap.from(".contact", {
-    duration: 4,
-    delay: 2,
-    x: -50,
-    opacity: 0,
-    ease: "elastic.out(1, 0.3)",
-  });
-  gsap.from(".fa-whatsapp", {
-    duration: 4,
-    delay: 2.5,
-    y: 30,
-    opacity: 0,
-    ease: "elastic.out(1, 0.3)",
-  });
-  gsap.from(".fa-facebook", {
-    duration: 4,
-    delay: 2.7,
-    y: 30,
-    opacity: 0,
-    ease: "elastic.out(1, 0.3)",
-  });
-  gsap.from(".fa-instagram", {
-    duration: 4,
-    delay: 3,
-    y: 30,
-    opacity: 0,
-    ease: "elastic.out(1, 0.3)",
   });
 }
 </script>
