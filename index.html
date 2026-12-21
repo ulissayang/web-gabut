@@ -154,6 +154,9 @@ footer{text-align:center;color:var(--muted);padding:26px 16px calc(34px + env(sa
 
 <footer>All Rights Reserved Ulis Sayang &copy; 2022</footer>
 
+<!-- GSAP + ScrollTrigger (dimuat sebelum skrip utama agar animasi kartu siap) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js"></script>
 <script>
 "use strict";
 // Backend Cloudflare Worker + KV.
@@ -239,7 +242,12 @@ function stateBox(icon, title, detail, retry) {
   paginationEl.innerHTML = "";
 }
 
+let cardTriggers = [];
+
 function displayMessages() {
+  // Bersihkan ScrollTrigger render sebelumnya agar tidak menumpuk.
+  cardTriggers.forEach((t) => t.kill());
+  cardTriggers = [];
   const total = messages.length;
   if (total === 0) {
     infoCount.textContent = "";
@@ -271,13 +279,21 @@ function displayMessages() {
     listPesan.appendChild(card);
   }
   renderPagination(totalPages);
-  // Animasi kartu masuk (GSAP). Hanya peningkatan: bila CDN GSAP mati
-  // atau pengguna mematikan animasi, kartu tampil penuh tanpa animasi.
-  if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    gsap.fromTo(listPesan.querySelectorAll(".msg"),
-      { y: 48, opacity: 0, scale: 0.96 },
-      { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)",
-        stagger: 0.09, clearProps: "transform,opacity" });
+  // Animasi kartu masuk saat ter-scroll masuk layar (GSAP ScrollTrigger).
+  // Hanya peningkatan: bila CDN GSAP/ScrollTrigger mati atau pengguna
+  // mematikan animasi, kartu tampil penuh tanpa animasi.
+  if (window.gsap && window.ScrollTrigger &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    gsap.registerPlugin(ScrollTrigger);
+    listPesan.querySelectorAll(".msg").forEach((card) => {
+      const tween = gsap.fromTo(card,
+        { y: 48, opacity: 0, scale: 0.96 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.7)",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: card, start: "top 92%", once: true } });
+      if (tween.scrollTrigger) cardTriggers.push(tween.scrollTrigger);
+    });
+    ScrollTrigger.refresh();
   }
 }
 
@@ -344,8 +360,7 @@ pageSizeSelect.addEventListener("change", () => {
 loadPesan();
 </script>
 
-<!-- GSAP -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
+<!-- Animasi lama -->
 <script>
 if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   gsap.from(".text-success", {
